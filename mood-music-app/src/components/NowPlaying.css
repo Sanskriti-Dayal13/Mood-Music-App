@@ -1,0 +1,130 @@
+/* src/components/NowPlaying.css */
+.now-playing {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(10, 10, 20, 0.92);
+  backdrop-filter: blur(24px);
+  border-top: 1px solid var(--border);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.np-progress-bar {
+  height: 3px;
+  background: var(--surface2);
+  position: relative;
+}
+
+.np-progress-fill {
+  height: 100%;
+  background: #1DB954;
+  transition: width 0.3s linear;
+  border-radius: 0 2px 2px 0;
+}
+
+.np-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  gap: 16px;
+}
+
+.np-track-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.np-art {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.np-text { min-width: 0; }
+
+.np-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-artist {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.np-controls { display: flex; align-items: center; gap: 12px; }
+
+.np-btn {
+  background: none;
+  color: var(--text);
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.np-btn:hover { background: var(--surface2); }
+.np-btn svg { width: 20px; height: 20px; }
+
+.np-play {
+  background: var(--accent) !important;
+  width: 44px; height: 44px;
+}
+.np-play:hover { background: #6a4de0 !important; }
+
+.np-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.np-spotify-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #1DB954;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid #1DB954;
+  border-radius: 50px;
+  transition: all 0.15s;
+}
+.np-spotify-link:hover { background: rgba(29,185,84,0.1); }
+
+.np-preview-label {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--surface2);
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+
+.np-close {
+  background: none;
+  color: var(--text3);
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+}
+.np-close:hover { color: var(--text); background: var(--surface2); }

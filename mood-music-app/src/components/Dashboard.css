@@ -1,0 +1,192 @@
+/* src/components/Dashboard.css */
+.dashboard {
+  --mood-color: #7C5CFC;
+  --mood-glow: rgba(124,92,252,0.15);
+  min-height: 100vh;
+  padding-bottom: 100px;
+  position: relative;
+}
+
+.mood-glow-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 400px;
+  background: radial-gradient(ellipse at 50% 0%, var(--mood-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.6s ease;
+}
+
+/* Header */
+.dash-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background: rgba(8,8,16,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.dash-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dash-logo-text {
+  background: linear-gradient(90deg, #fff, #a08fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dash-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
+}
+
+.user-name {
+  color: var(--text2);
+  font-size: 14px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-btn {
+  background: none;
+  color: var(--text3);
+  padding: 6px;
+  border-radius: 8px;
+  transition: color 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+}
+.logout-btn svg { width: 18px; height: 18px; }
+.logout-btn:hover { color: var(--text); background: var(--surface2); }
+
+/* Main content */
+.dash-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+}
+
+.dash-hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.dash-headline {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.mood-em {
+  color: var(--mood-color);
+  transition: color 0.4s ease;
+}
+
+.dash-subline {
+  color: var(--text2);
+  font-size: 16px;
+}
+
+/* Tracks section */
+.tracks-section {
+  margin-top: 32px;
+}
+
+.tracks-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.track-skeleton {
+  height: 72px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.tracks-error {
+  text-align: center;
+  color: #E84040;
+  padding: 40px;
+  font-size: 15px;
+}
+
+.tracks-empty {
+  text-align: center;
+  color: var(--text3);
+  padding: 60px;
+  font-size: 16px;
+}
+
+.relogin-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: #E84040;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.relogin-btn:hover { background: #c0392b; }
+
+.relogin-btn {
+  display: block;
+  margin: 12px auto 0;
+  background: #E84040;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.relogin-btn:hover { background: #c0392b; }
+
+.debug-info {
+  margin-top: 8px;
+  font-size: 11px;
+  color: #888;
+  font-family: monospace;
+  background: #1a1a2e;
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}

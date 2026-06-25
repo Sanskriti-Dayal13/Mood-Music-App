@@ -1,0 +1,161 @@
+/* src/components/TrackList.css */
+.track-list { margin-top: 8px; }
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.track-item:hover {
+  background: var(--surface2);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateX(2px);
+}
+
+.track-item.active {
+  background: var(--surface2);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(124,92,252,0.2);
+}
+
+.track-art {
+  position: relative;
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.track-art img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.track-art-placeholder {
+  width: 100%; height: 100%;
+  background: var(--bg3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.track-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  color: #fff;
+}
+
+.track-play-overlay svg { width: 18px; height: 18px; }
+
+.track-item:hover .track-play-overlay,
+.track-item.active .track-play-overlay {
+  opacity: 1;
+}
+
+.track-playing-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.track-playing-bars span {
+  width: 3px;
+  background: #1DB954;
+  border-radius: 2px;
+  animation: bars 0.8s ease-in-out infinite;
+}
+.track-playing-bars span:nth-child(2) { animation-delay: 0.15s; }
+.track-playing-bars span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes bars {
+  0%,100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 12px;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.track-album {
+  font-size: 11px;
+  color: var(--text3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.track-explicit {
+  background: var(--text3);
+  color: var(--bg);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.track-duration {
+  color: var(--text3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track-preview-badge {
+  color: #1DB954;
+  font-size: 10px;
+}
